@@ -1,23 +1,13 @@
-name: Test workflow
-run-name: Test run
+name: The workflow
+
+run-name: The run
 
 on: workflow_dispatch
 
 jobs:
-  job1:
-    name: Job 1
+  a_job:
+    name: The job
     runs-on: ubuntu-latest
-
     steps:
-      - name: Information about github
-        env:
-          GITHUB_CONTEXT: ${{ toJSON(github) }}
-        run: printf '%s\n' "$GITHUB_CONTEXT"
-      - name: Information about job
-        env:
-          JOB_CONTEXT: ${{ toJSON(job) }}
-        run: printf '%s\n' "$JOB_CONTEXT"
-      - name: Information about steps
-        env:
-          STEPS_CONTEXT: ${{ toJSON(steps) }}
-        run: printf '%s\n' "$STEPS_CONTEXT"
+      - name: The step
+        run: echo "Vali is cool"
